@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DateBox — Date Ideas for Two</title>
+<meta name="description" content="DateBox is a shared date-idea jar for couples. Add ideas together, spin for a fresh pick, and keep a history of every date. Free to use, with an optional $0.99 Pro unlock.">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f5f5f7;
+    --text:#1d1d1f;
+    --text-soft:#6e6e73;
+    --line:rgba(0,0,0,0.10);
+    --card:#ffffff;
+    --accent:#007AFF;
+    --shadow:0 1px 3px rgba(0,0,0,0.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#000000;
+      --bg-soft:#1c1c1e;
+      --text:#f5f5f7;
+      --text-soft:#a1a1a6;
+      --line:rgba(255,255,255,0.14);
+      --card:#1c1c1e;
+      --accent:#007AFF;
+      --shadow:0 1px 3px rgba(0,0,0,0.5);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+  section{padding:72px 0;}
+  .hero{padding:96px 0 72px;text-align:center;}
+  .mark{
+    width:84px;height:84px;margin:0 auto 28px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-radius:22px;
+  }
+  h1{
+    font-size:56px;line-height:1.05;letter-spacing:-0.02em;
+    font-weight:700;margin:0 0 14px;
+  }
+  .subtitle{
+    font-size:22px;color:var(--text-soft);font-weight:500;
+    margin:0 0 18px;letter-spacing:-0.01em;
+  }
+  .value{
+    font-size:19px;color:var(--text);max-width:560px;
+    margin:0 auto 36px;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--accent);color:#fff;
+    font-size:17px;font-weight:600;
+    padding:14px 28px;border-radius:14px;
+    transition:opacity .15s ease;
+  }
+  .pill:hover{opacity:0.9;text-decoration:none;}
+  .pill svg{display:block;}
+  h2{
+    font-size:34px;line-height:1.1;letter-spacing:-0.02em;
+    font-weight:700;margin:0 0 12px;text-align:center;
+  }
+  .lede{
+    font-size:18px;color:var(--text-soft);text-align:center;
+    max-width:600px;margin:0 auto 48px;
+  }
+  .features{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 24px;
+    box-shadow:var(--shadow);
+  }
+  .card .ico{
+    width:44px;height:44px;border-radius:11px;
+    background:var(--bg-soft);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+  }
+  .card h3{font-size:19px;font-weight:600;margin:0 0 8px;letter-spacing:-0.01em;}
+  .card p{font-size:15.5px;color:var(--text-soft);margin:0;}
+  .alt{background:var(--bg-soft);}
+  .compare{
+    max-width:680px;margin:0 auto;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .compare .row{
+    display:grid;grid-template-columns:1.6fr 1fr 1fr;
+    align-items:center;
+    padding:16px 22px;
+    border-bottom:1px solid var(--line);
+    font-size:15.5px;
+  }
+  .compare .row:last-child{border-bottom:none;}
+  .compare .head{
+    font-weight:600;font-size:14px;color:var(--text-soft);
+    text-transform:uppercase;letter-spacing:0.04em;
+  }
+  .compare .head .price{display:block;font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-soft);margin-top:2px;}
+  .compare .col{text-align:center;}
+  .compare .feat{color:var(--text);}
+  .check{color:var(--accent);font-weight:600;}
+  .dash{color:var(--text-soft);}
+  .note{text-align:center;font-size:14px;color:var(--text-soft);margin:24px auto 0;max-width:560px;}
+  footer{
+    border-top:1px solid var(--line);
+    padding:48px 0;
+    text-align:center;
+    color:var(--text-soft);
+    font-size:14px;
+  }
+  footer nav{margin-bottom:16px;}
+  footer nav a{margin:0 12px;color:var(--accent);}
+  footer .fine{font-size:13px;color:var(--text-soft);}
+  @media (max-width:720px){
+    .hero{padding:72px 0 56px;}
+    h1{font-size:42px;}
+    .subtitle{font-size:19px;}
+    h2{font-size:28px;}
+    .features{grid-template-columns:1fr;}
+    .compare .row{grid-template-columns:1.4fr 0.8fr 0.8fr;padding:14px 16px;font-size:14.5px;}
+    section{padding:56px 0;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="mark" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="14" width="32" height="26" rx="5" stroke="#007AFF" stroke-width="2.4"/>
+          <path d="M8 21 H40" stroke="#007AFF" stroke-width="2.4"/>
+          <path d="M24 14 V9" stroke="#007AFF" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M24 9c0-2 1.6-3.4 3.2-3.4 1.4 0 2.4 1 2.4 2.2 0 1.6-1.8 2.4-5.6 2.4 0 0 0 0 0 0Z" stroke="#007AFF" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M24 9c0-2-1.6-3.4-3.2-3.4-1.4 0-2.4 1-2.4 2.2 0 1.6 1.8 2.4 5.6 2.4 0 0 0 0 0 0Z" stroke="#007AFF" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1>DateBox</h1>
+      <p class="subtitle">Never run out of date ideas</p>
+      <p class="value">A shared date-idea jar for two. Drop ideas in together, spin for a fresh pick when you can't decide, and keep a history of every date you do.</p>
+      <a class="pill" href="#" aria-label="Download DateBox on the App Store">
+        <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M14.6 11.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9C4 5.7 2.4 6.7 1.5 8.3c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.3 2.6 1.3-.1 1.8-.9 3.4-.9 1.6 0 2 .9 3.4.8 1.4 0 2.3-1.3 3.2-2.5.6-.9.9-1.4 1.4-2.4-3.6-1.4-3.1-6.4 .9-2.5l-.2.4Z" fill="#fff"/>
+          <path d="M12.1 4.1c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5Z" fill="#fff"/>
+        </svg>
+        Download on the App Store
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="lede">Two people, one jar. Add the ideas you both love and let DateBox pick the next one.</p>
+        <div class="features">
+          <article class="card">
+            <div class="ico" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5v14M5 12h14" stroke="#007AFF" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Fill the jar together</h3>
+            <p>Both of you add date ideas to one shared jar. It comes pre-stocked with 36 family-friendly ideas, so it's never empty.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" stroke="#007AFF" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M21 4v5h-5" stroke="#007AFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Spin for a pick</h3>
+            <p>Can't decide what to do tonight? Tap Spin and DateBox pulls a fresh idea from your jar at random.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 7v5l3 2" stroke="#007AFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="8.5" stroke="#007AFF" stroke-width="2.2"/>
+              </svg>
+            </div>
+            <h3>Build your history</h3>
+            <p>Mark a date done to grow a week-by-week streak and keep a searchable history of everything you've done together.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap">
+        <h2>Free vs Pro</h2>
+        <p class="lede">The whole core app is free. Pro is a single $0.99 unlock that adds a few nice extras — it never gates the date jar.</p>
+        <div class="compare" role="table" aria-label="Free versus Pro comparison">
+          <div class="row head" role="row">
+            <div role="columnheader">Feature</div>
+            <div class="col" role="columnheader">Free</div>
+            <div class="col" role="columnheader">Pro<span class="price">$0.99 once</span></div>
+          </div>
+          <div class="row" role="row">
+            <div class="feat" role="cell">Shared date-idea jar</div>
+            <div class="col check" role="cell" aria-label="Included">Included</div>
+            <div class="col check" role="cell" aria-label="Included">Included</div>
+          </div>
+          <div class="row" role="row">
+            <div class="feat" role="cell">Spin for a random pick</div>
+            <div class="col check" role="cell" aria-label="Included">Included</div>
+            <div class="col check" role="cell" aria-label="Included">Included</div>
+          </div>
+          <div class="row" role="row">
+            <div class="feat" role="cell">History list and week streak</div>
+            <div class="col check" role="cell" aria-label="Included">Included</div>
+            <div class="col check" role="cell" aria-label="Included">Included</div>
+          </div>
+          <div class="row" role="row">
+            <div class="feat" role="cell">Categories on ideas</div>
+            <div class="col dash" role="cell" aria-label="Not included">—</div>
+            <div class="col check" role="cell" aria-label="Included">Included</div>
+          </div>
+          <div class="row" role="row">
+            <div class="feat" role="cell">Budget and category filters on Spin</div>
+            <div class="col dash" role="cell" aria-label="Not included">—</div>
+            <div class="col check" role="cell" aria-label="Included">Included</div>
+          </div>
+          <div class="row" role="row">
+            <div class="feat" role="cell">Notes on completed dates</div>
+            <div class="col dash" role="cell" aria-label="Not included">—</div>
+            <div class="col check" role="cell" aria-label="Included">Included</div>
+          </div>
+          <div class="row" role="row">
+            <div class="feat" role="cell">Anniversary recap</div>
+            <div class="col dash" role="cell" aria-label="Not included">—</div>
+            <div class="col check" role="cell" aria-label="Included">Included</div>
+          </div>
+        </div>
+        <p class="note">One-time purchase. Yours forever. No subscription, no ads, and no tracking — ever.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Private by design</h2>
+        <p class="lede">No account is required to use the app, and there are no ads or third-party trackers. Your date ideas stay on your devices, synced privately between the two of you through your own iCloud — nowhere else.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="mailto:s0533495227@gmail.com">Support</a>
+      </nav>
+      <p class="fine">DateBox is an iOS app by Shimon Deitel. Not affiliated with Apple Inc.<br>Copyright 2026 Shimon Deitel. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
